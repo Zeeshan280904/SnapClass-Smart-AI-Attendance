@@ -202,18 +202,25 @@ def teacher_tab_manage_subjects():
                 ("🫂", "Students", sub['total_students']),
                 ("🕰️", "Classes", sub['total_classes']),
             ]
-        def share_btn():
-            if st.button(f"Share Code: {sub['name']}", key=f"share_{sub['subject_code']}", icon=":material/share:"):
-                share_subject_dialog(sub['name'], sub['subject_code'])
-            st.space()
+            def share_btn(
+                subject_name=sub["name"],
+                subject_code=sub["subject_code"],
+            ):
+                if st.button(
+                    f"Share Code: {subject_name}",
+                    key=f"share_{subject_code}",
+                    icon=":material/share:",
+                ):
+                    share_subject_dialog(subject_name, subject_code)
+                st.space()
 
-        subject_card(
-            name = sub['name'],
-            code = sub['subject_code'],
-            section = sub['section'],
-            stats=stats,
-            footer_callback=share_btn
-        )
+            subject_card(
+                name=sub["name"],
+                code=sub["subject_code"],
+                section=sub["section"],
+                stats=stats,
+                footer_callback=share_btn,
+            )
     else:
         st.info("NO SUBJECTS FOUND. CREATE ONE ABOVE")
 
