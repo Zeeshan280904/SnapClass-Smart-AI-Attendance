@@ -4,6 +4,7 @@ SnapClass is an AI-powered attendance management system that automates classroom
 
 It provides separate **Student and Teacher dashboards**, allowing teachers to create subjects, manage students, conduct attendance, and monitor attendance records.
 
+Live Demo: https://snapclass-landing-page-flask-iota.vercel.app/
 ---
 
 ## Features
